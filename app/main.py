@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 import logging
-from app.db.database import Base, engine
+from app.db.database import Base, engine, upgrade_legacy_tables
 from app.api.routes import health, webhook, diagnose
 from app.core.config import settings
 
@@ -12,6 +12,7 @@ logging.basicConfig(level=settings.LOG_LEVEL.upper())
 
 # Create tables (for MVP, auto-create)
 Base.metadata.create_all(bind=engine)
+upgrade_legacy_tables()
 
 app = FastAPI(title="HarvestNode MVP", version="1.0.0")
 
